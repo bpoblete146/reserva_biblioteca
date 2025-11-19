@@ -1,0 +1,17 @@
+{% extends 'miApp/base.html' %}
+
+{% block content %}
+
+<h3>Reservar Sala: {{ sala.nombre }}</h3>
+<p>Por favor, ingresa tu RUT para confirmar la reserva de 2 horas.</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {{ form.as_p }}
+
+    <button type="submit" class="btn btn-success">Confirmar Reserva</button>
+    <a href="{% url 'miApp:detalle_sala' sala.id %}" class="btn btn-secondary">Cancelar</a>
+</form>
+
+{% endblock %}

@@ -1,0 +1,21 @@
+# Entorno virtual
+venv/
+
+# Archivos de Django
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Base de datos local
+*.sqlite3
+
+# Configuración sensible
+.env
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Archivos de logs
+*.log

@@ -1,0 +1,35 @@
+{% extends 'miApp/base.html' %}
+
+{% block content %}
+
+<h1>Salas de Estudio Disponibles</h1>
+<p>Estas son las salas habilitadas para reservar.</p>
+
+<div class="row">
+    {% for sala in salas %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">{{ sala.nombre }}</h5>
+                    <p class="card-text">Capacidad: {{ sala.capacidad }} personas</p>
+
+                    {% if sala.disponible %}
+                        <span class="badge bg-success">Disponible</span>
+                        <br><br>
+                        <a href="{% url 'miApp:detalle_sala' sala.id %}" class="btn btn-primary">
+                            Ver y Reservar
+                        </a>
+                    {% else %}
+                        <span class="badge bg-danger">Reservada</span>
+                        <br><br>
+                        <a href="{% url 'miApp:detalle_sala' sala.id %}" class="btn btn-secondary">
+                            Ver Detalle
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

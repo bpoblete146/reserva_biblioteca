@@ -1,0 +1,38 @@
+{% extends 'miApp/base.html' %}
+
+{% block content %}
+
+<h2>Detalle: {{ sala.nombre }}</h2>
+<p>Capacidad: {{ sala.capacidad }} personas</p>
+
+<hr>
+
+{% if sala.disponible %}
+    <div class="alert alert-success">
+        La sala está <strong>disponible</strong>.
+    </div>
+    <p>¿Deseas reservarla ahora? La reserva será por 2 horas.</p>
+
+    <a href="{% url 'miApp:reservar_sala' sala.id %}" class="btn btn-success btn-lg">
+        Sí, Reservar Ahora
+    </a>
+
+{% else %}
+    <div class="alert alert-danger">
+        La sala está <strong>reservada</strong>.
+    </div>
+
+    {% if reserva_activa %}
+        <h4>Reserva en Curso:</h4>
+        <p><strong>Inicio:</strong> {{ reserva_activa.fecha_hora_inicio }}</p>
+        <p><strong>Término:</strong> {{ reserva_activa.fecha_hora_termino }}</p>
+    {% else %}
+        <p>La sala está marcada como reservada, pero no hay reservas activas. 
+        Por favor, actualiza en unos momentos.</p>
+    {% endif %}
+{% endif %}
+
+<br><br>
+<a href="{% url 'miApp:lista_salas' %}" class="btn btn-secondary">&larr; Volver a la lista</a>
+
+{% endblock %}
