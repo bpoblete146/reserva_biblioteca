@@ -8,7 +8,7 @@ from django.contrib import messages
 
 # --- Función de utilidad (Req. 4) ---
 def actualizar_disponibilidad_salas():
-    # ... (aquí va el resto de la función)
+    
     reservas_expiradas = Reserva.objects.filter(
         sala__disponible=False, 
         fecha_hora_termino__lte=timezone.now()
@@ -42,7 +42,7 @@ def lista_salas(request):
 
 # --- Vista 2: Detalle de Sala (Req. 3) ---
 def detalle_sala(request, sala_id):
-    # ... (aquí va el resto de la función)
+    
     actualizar_disponibilidad_salas()
     sala = get_object_or_404(Sala, id=sala_id)
     reserva_activa = None
@@ -60,7 +60,7 @@ def detalle_sala(request, sala_id):
 
 # --- Vista 3: Reservar Sala (Formulario - Req. 2) ---
 def reservar_sala(request, sala_id):
-    # ... (aquí va el resto de la función)
+
     sala = get_object_or_404(Sala, id=sala_id)
 
     if not sala.disponible or not sala.habilitada:
