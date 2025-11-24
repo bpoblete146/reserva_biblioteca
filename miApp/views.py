@@ -19,7 +19,7 @@ def actualizar_disponibilidad_salas():
         sala.save()
 
 
-# --- Vista 1: Página Principal (Lista de Salas - Req. 2) ---
+# --- Vista 1: Página Principal  ---
 #
 # ASEGÚRATE DE QUE ESTA FUNCIÓN EXISTA Y SE LLAME ASÍ
 #
